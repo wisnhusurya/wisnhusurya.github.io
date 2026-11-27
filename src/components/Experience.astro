@@ -10,9 +10,9 @@ const t = getDict(lang).experience;
   <ol class="space-y-12">
     {t.jobs.map((job) => (
       <li class="grid gap-2 sm:grid-cols-[170px_1fr] sm:gap-8">
-        <p class="font-mono text-sm text-muted sm:pt-1">{job.period}</p>
+        <p class="label sm:pt-1.5">{job.period}</p>
         <div>
-          <h3 class="text-xl font-medium">{job.role}</h3>
+          <h3 class="pp-card-title">{job.role}</h3>
           <p class="text-muted">{job.company} · {job.place}</p>
           <ul class="mt-4 space-y-2 text-[16px]">
             {job.points.map((p) => (
@@ -22,11 +22,11 @@ const t = getDict(lang).experience;
         </div>
       </li>
     ))}
-    <li class="grid gap-2 border-t border-line pt-10 sm:grid-cols-[170px_1fr] sm:gap-8">
-      <p class="font-mono text-sm text-muted sm:pt-1">{t.education.period}</p>
+    <li class="hairline-t grid gap-2 pt-10 sm:grid-cols-[170px_1fr] sm:gap-8">
+      <p class="label sm:pt-1.5">{t.education.period}</p>
       <div>
         <p class="label mb-2">{t.education.label}</p>
-        <h3 class="text-xl font-medium">{t.education.degree}</h3>
+        <h3 class="pp-card-title">{t.education.degree}</h3>
         <p class="text-muted">{t.education.school}</p>
       </div>
     </li>

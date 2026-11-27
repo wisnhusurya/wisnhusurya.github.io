@@ -1,0 +1,98 @@
+/*
+ * Papaya — LIGHT theme overrides (optional). Load AFTER tokens.css.
+ * Not part of the Figma file (Papaya is dark-only there); derived from the Papaya palette
+ * and first shipped in the Sopokwi project. Text contrast checked: muted text ≈5:1, link ≈6:1.
+ *
+ * Activation:
+ *   - follows the OS:          @media (prefers-color-scheme: light) block below
+ *   - forced by the user:      <html data-theme="light">  (and data-theme="dark" forces dark)
+ * Keep both blocks identical. Add an inline script in <head> that sets data-theme from
+ * localStorage before first paint, and update <meta name="theme-color"> (#1c1b33 / #f4f1fb).
+ *
+ * Components must use these semantic tokens for anything theme-dependent:
+ *   --on-accent (text on magenta pills / gradient avatars, stays white),
+ *   --sep-blend (hairline blend mode), --glow-opacity (purple glow strength).
+ */
+:root {
+  --on-accent: #ffffff;
+  --sep-blend: overlay;
+  --glow-opacity: 1;
+  --bg-solid: #1c1b33;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme='dark']) {
+    color-scheme: light;
+    --label-1: #1c1b33;
+    --label-2: rgba(28, 27, 51, 0.6);
+    --label-3: rgba(28, 27, 51, 0.35);
+    --label-4: rgba(28, 27, 51, 0.18);
+    --text-muted: rgba(28, 27, 51, 0.62);
+    --text-eyebrow: rgba(28, 27, 51, 0.7);
+    --text-section: rgba(28, 27, 51, 0.5);
+    --pp-link: #6b2bd9;
+    --bg-solid: #f4f1fb;
+    --bg-app: linear-gradient(110.5deg, #ffffff 10%, #eeeaf8 80%);
+    --bg-sidebar: linear-gradient(141deg, #ffffff 1.6%, #ece7f8 95.7%);
+    --bg-menu: rgba(255, 255, 255, 0.72);
+    --bg-card-hover: rgba(255, 255, 255, 0.9);
+    --bg-card-body: linear-gradient(180deg, rgba(131, 34, 255, 0.08), rgba(131, 34, 255, 0));
+    --bg-card-body-hover: linear-gradient(180deg, rgba(131, 34, 255, 0.12), rgba(131, 34, 255, 0));
+    --bg-row-selected: linear-gradient(90deg, rgba(131, 34, 255, 0.16) 6%, rgba(131, 34, 255, 0.04));
+    --bg-search: rgba(255, 255, 255, 0.8);
+    --border-search: 1px solid rgba(72, 49, 157, 0.25);
+    --border-glass: 1px solid rgba(72, 49, 157, 0.18);
+    --border-card: 1px solid rgba(72, 49, 157, 0.35);
+    --shadow-card: 0 10px 30px rgba(72, 49, 157, 0.12);
+    --shadow-menu: -6px 16px 40px rgba(72, 49, 157, 0.18);
+    --grad-separator: linear-gradient(90deg, rgba(28, 27, 51, 0) 10%, rgba(28, 27, 51, 0.45) 51.7%, rgba(28, 27, 51, 0) 90%);
+    --grad-pill: linear-gradient(180deg, rgba(72, 49, 157, 0) 12%, rgba(72, 49, 157, 0.14) 87.5%);
+    --track: rgba(28, 27, 51, 0.15);
+    --bg-banner-fade: linear-gradient(180deg, rgba(244, 241, 251, 0) 40%, #f4f1fb 100%);
+    --pp-red: #c43d32;    /* darker status colours for contrast on light */
+    --pp-amber: #8a5a00;
+    --pp-green: #2f7d32;
+    --pill-fill: linear-gradient(180deg, #ffffff 0%, #ece8f8 100%);
+    --pill-stroke: #8b7fe0;
+    --pill-halo: 0 2px 10px rgba(107, 43, 217, 0.12);
+    --sep-blend: normal;
+    --glow-opacity: 0.45;
+  }
+}
+:root[data-theme='light'] {
+  color-scheme: light;
+  --label-1: #1c1b33;
+  --label-2: rgba(28, 27, 51, 0.6);
+  --label-3: rgba(28, 27, 51, 0.35);
+  --label-4: rgba(28, 27, 51, 0.18);
+  --text-muted: rgba(28, 27, 51, 0.62);
+  --text-eyebrow: rgba(28, 27, 51, 0.7);
+  --text-section: rgba(28, 27, 51, 0.5);
+  --pp-link: #6b2bd9;
+  --bg-solid: #f4f1fb;
+  --bg-app: linear-gradient(110.5deg, #ffffff 10%, #eeeaf8 80%);
+  --bg-sidebar: linear-gradient(141deg, #ffffff 1.6%, #ece7f8 95.7%);
+  --bg-menu: rgba(255, 255, 255, 0.72);
+  --bg-card-hover: rgba(255, 255, 255, 0.9);
+  --bg-card-body: linear-gradient(180deg, rgba(131, 34, 255, 0.08), rgba(131, 34, 255, 0));
+  --bg-card-body-hover: linear-gradient(180deg, rgba(131, 34, 255, 0.12), rgba(131, 34, 255, 0));
+  --bg-row-selected: linear-gradient(90deg, rgba(131, 34, 255, 0.16) 6%, rgba(131, 34, 255, 0.04));
+  --bg-search: rgba(255, 255, 255, 0.8);
+  --border-search: 1px solid rgba(72, 49, 157, 0.25);
+  --border-glass: 1px solid rgba(72, 49, 157, 0.18);
+  --border-card: 1px solid rgba(72, 49, 157, 0.35);
+  --shadow-card: 0 10px 30px rgba(72, 49, 157, 0.12);
+  --shadow-menu: -6px 16px 40px rgba(72, 49, 157, 0.18);
+  --grad-separator: linear-gradient(90deg, rgba(28, 27, 51, 0) 10%, rgba(28, 27, 51, 0.45) 51.7%, rgba(28, 27, 51, 0) 90%);
+  --grad-pill: linear-gradient(180deg, rgba(72, 49, 157, 0) 12%, rgba(72, 49, 157, 0.14) 87.5%);
+  --track: rgba(28, 27, 51, 0.15);
+  --bg-banner-fade: linear-gradient(180deg, rgba(244, 241, 251, 0) 40%, #f4f1fb 100%);
+  --pp-red: #c43d32;
+  --pp-amber: #8a5a00;
+  --pp-green: #2f7d32;
+  --pill-fill: linear-gradient(180deg, #ffffff 0%, #ece8f8 100%);
+  --pill-stroke: #8b7fe0;
+  --pill-halo: 0 2px 10px rgba(107, 43, 217, 0.12);
+  --sep-blend: normal;
+  --glow-opacity: 0.45;
+}

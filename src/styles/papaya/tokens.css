@@ -1,0 +1,154 @@
+/*
+ * Papaya design tokens — extracted from Figma file "Papaya Web App"
+ * (fileKey eOJO64q0CCdf6sllD8kXgZ, page "Components" 2:4).
+ * Dark-only UI: purple/indigo glassmorphism with cyan→violet accents.
+ * Copy this file into a project (e.g. src/styles/tokens.css) and import it once.
+ */
+:root {
+  color-scheme: dark;
+
+  /* ---------- Brand palette (Figma: Papaya Color/*) ---------- */
+  --pp-dark-1: #2e335a;        /* Papaya Color/Dark 1 */
+  --pp-dark-2: #1c1b33;        /* Papaya Color/Dark 2 */
+  --pp-dark-purple: #48319d;   /* Papaya Color/Dark Purple */
+  --pp-deep-purple: #613690;   /* Papaya Color/Deep Purple */
+  --pp-purple: #8322ff;        /* Papaya Color/Purple */
+  --pp-magenta: #8015a7;       /* active pill / glow */
+  --pp-violet: #a73ee7;        /* gradient start */
+  --pp-cyan: #00ebff;          /* gradient end */
+  --pp-cyan-2: #22d7ff;
+  --pp-link: #4bf4ff;          /* inline links ("Manage your account") */
+  --pp-secondary: #00cffd;     /* Secondary (dark) */
+  --pp-night: #010109;
+  --pp-yellow: #ffe458;        /* Fill 2 — highlight */
+
+  /* Status (traffic-light) */
+  --pp-red: #ed695e;
+  --pp-amber: #f4bf4f;
+  --pp-green: #61c554;
+
+  /* ---------- Label colors (Figma: Label/Dark/*) ---------- */
+  --label-1: #ffffff;                    /* primary text */
+  --label-2: rgba(235, 235, 245, 0.6);   /* secondary */
+  --label-3: rgba(235, 235, 245, 0.3);   /* tertiary */
+  --label-4: rgba(235, 235, 245, 0.18);  /* quaternary */
+  --text-muted: rgba(255, 255, 255, 0.6);   /* inactive item text/icons (used everywhere) */
+  --text-eyebrow: rgba(255, 255, 255, 0.7); /* section eyebrow labels */
+
+  /* ---------- Surfaces & backgrounds ---------- */
+  --bg-app: linear-gradient(110.5deg, #2b2f53 16.5%, #1d1c34 77.1%);
+  --bg-panel:
+    radial-gradient(ellipse 40% 9% at 50% 33%, rgba(54, 42, 132, 1), rgba(38, 33, 73, 0) 99%),
+    linear-gradient(152.7deg, rgba(54, 42, 132, 0.6) 3.2%, rgba(1, 1, 9, 0.6) 48.7%, rgba(1, 1, 9, 0.6) 90.8%);
+  --bg-menu: linear-gradient(160.5deg, rgba(123, 99, 151, 0.7) 1.2%, rgba(28, 27, 51, 0.7) 95.9%);
+  --bg-card-hover: rgba(31, 29, 71, 0.6);
+  --bg-card-body: linear-gradient(180deg, rgba(72, 49, 157, 0.2), rgba(72, 49, 157, 0));
+  --bg-card-body-hover: linear-gradient(180deg, rgba(54, 42, 132, 0.6) 0%, rgba(38, 33, 73, 0) 100%);
+  --bg-row-selected: linear-gradient(90deg, rgba(72, 49, 157, 0.5) 6%, rgba(72, 49, 157, 0.17));
+  --bg-overlay-chip: rgba(0, 0, 0, 0.7);  /* duration badge, floating controls over media */
+
+  /* ---------- Accent gradients ---------- */
+  --grad-accent: linear-gradient(135deg, var(--pp-violet), var(--pp-cyan)); /* rings, icons, highlights */
+  --grad-pill-active: linear-gradient(180deg, rgba(196, 39, 251, 0) 12.5%, #8015a7);
+  --grad-pill: linear-gradient(180deg, rgba(72, 49, 157, 0) 12.4%, rgba(72, 49, 157, 0.4) 87.5%);
+  /* Pill buttons — sampled from the exported Button.png (Join, Active=Off / On) */
+  --pill-fill: linear-gradient(180deg, #282449 0%, #34356f 100%);
+  --pill-stroke: #625ad0;
+  --pill-fill-active: linear-gradient(180deg, #39245f 0%, #7b1fa9 100%);
+  --pill-stroke-active: #ee36fe;
+  --pill-halo: 0 2px 10px rgba(0, 223, 255, 0.12);
+  /* hairline that fades out at both ends; use as border-image or background of a 1px element */
+  --grad-separator: linear-gradient(90deg, rgba(255, 255, 255, 0) 10%, rgba(255, 255, 255, 1) 51.7%, rgba(255, 255, 255, 0) 90%);
+
+  /* ---------- Borders ---------- */
+  --border-glass: 1px solid rgba(255, 255, 255, 0.4);
+  --border-card: 1px solid rgba(255, 255, 255, 1);
+
+  /* ---------- Effects ---------- */
+  --blur-glass: blur(30px);
+  --blur-pill: blur(5px);
+  --shadow-menu: -10px 30px 80px rgba(15, 3, 63, 0.7);
+  --shadow-card: 0 20px 30px rgba(20, 4, 85, 0.7);
+  /* the signature "purple glow" sitting on top edge of active rows/buttons */
+  --glow-color: #8015a7;
+  --glow-blur: 25px;
+
+  /* ---------- Radius ---------- */
+  --radius-xs: 6px;   /* badges over media */
+  --radius-sm: 10px;  /* menus, popovers */
+  --radius-md: 12px;  /* cards */
+  --radius-lg: 20px;  /* card bottom section */
+  --radius-pill: 30px;
+
+  /* ---------- Spacing (4px base) ---------- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-section-x: 50px;
+
+  /* ---------- Sizes ---------- */
+  --icon-size: 24px;
+  --icon-hit: 44px;          /* icon container / tap target */
+  --row-h: 54px;             /* list row */
+  --button-row-h: 56px;      /* nav button row */
+  --pill-h: 40px;
+  --avatar-xs: 24px;
+  --avatar-sm: 32px;
+  --avatar-md: 40px;
+  --avatar-lg: 48px;
+
+  /* ---------- App shell (Figma page "Web": Home / Channel / Video, 1512×982) ---------- */
+  --shell-sidebar-w: 248px;        /* Side Menu Max */
+  --shell-sidebar-w-min: 100px;    /* Side Menu Min (icon only) */
+  --shell-topbar-h: 56px;          /* Search Bar row */
+  --shell-tabs-h: 56px;            /* Segmented Control (category tabs) */
+  --shell-rail-w: 424px;           /* Video page right rail */
+  --shell-player-w: 1016px;        /* Video page player column */
+  --bg-sidebar: linear-gradient(141deg, #2e335a 1.6%, #1c1b33 95.7%);
+  --bg-search: linear-gradient(175deg, rgba(15, 85, 232, 0.1), rgba(157, 223, 243, 0.1));
+  --border-search: 1px solid rgba(255, 255, 255, 0.5);
+  --text-section: rgba(255, 255, 255, 0.5);  /* sidebar group labels "My Channel", "Subscriptions" */
+  --avatar-user: #22d7ff;                    /* signed-in user avatar fallback */
+  --grad-progress: linear-gradient(90deg, #8322ff, #c427fb); /* video/progress fill (estimated) */
+  --track: rgba(255, 255, 255, 0.3);         /* progress track */
+  --bg-banner-fade: linear-gradient(180deg, rgba(28, 27, 51, 0) 40%, #1c1b33 100%);
+
+  /* ---------- Typography ---------- */
+  --font-display: "SF Pro Display", -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", system-ui, sans-serif;
+  --font-logo: "Playfair Display", Georgia, serif; /* wordmark only: Black 900, 32px */
+  --font-ui-label: "Inter", -apple-system, system-ui, sans-serif; /* sidebar group labels */
+  --font-text: "SF Pro Text", -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", system-ui, sans-serif;
+
+  /* Desktop scale: size / line-height / weight */
+  --type-h1: 700 60px/1 var(--font-display);
+  --type-h2: 700 40px/1 var(--font-display);
+  --type-h3: 700 30px/1 var(--font-display);
+  --type-intro: 500 24px/1.3 var(--font-display);
+  --type-body: 400 20px/1.4 var(--font-text);
+  --type-medium: 400 17px/1.3 var(--font-text);
+  --type-caption: 400 15px/1.3 var(--font-text);
+  --type-caption-2: 600 15px/1.3 var(--font-text);
+  --type-small: 400 13px/1.3 var(--font-text);
+  --type-small-2: 600 13px/1.3 var(--font-text);
+  --type-eyebrow: 600 13px/18px var(--font-text); /* + uppercase, letter-spacing -0.08px */
+  --type-card-title: 700 20px/21px var(--font-display); /* letter-spacing -0.32px */
+  --type-item: 500 17px/1.2 var(--font-text);     /* nav button / list item label */
+  --type-meta-upper: 600 12px/22px var(--font-text); /* channel name, uppercase */
+}
+
+/* Mobile type scale (Figma "Typography Mobile") */
+@media (max-width: 640px) {
+  :root {
+    --type-h1: 700 34px/1.2 var(--font-display);
+    --type-h2: 700 28px/1.2 var(--font-display);
+    --type-h3: 700 24px/1.2 var(--font-display);
+    --type-intro: 500 20px/1.2 var(--font-display);
+    --type-body: 400 17px/1.3 var(--font-text);
+  }
+}

@@ -7,15 +7,15 @@ const { lang } = Astro.props;
 const t = getDict(lang).about;
 ---
 <Section id="about" index="01" label={t.label} title={t.title}>
-  <div class="max-w-[680px] space-y-5 text-[17px]">
+  <div class="max-w-[680px] space-y-5" style="font: var(--type-body);">
     {t.paragraphs.map((p) => <p>{p}</p>)}
   </div>
 
   <h3 class="label mt-14 mb-6">{t.bringTitle}</h3>
-  <ul class="grid gap-x-10 gap-y-7 sm:grid-cols-2">
+  <ul class="grid gap-4 sm:grid-cols-2">
     {t.bring.map(([title, body]) => (
-      <li class="border-l-2 border-accent pl-4">
-        <p class="font-medium">{title}</p>
+      <li class="pp-panel is-hoverable p-5">
+        <p class="font-semibold">{title}</p>
         <p class="mt-1 text-[15px] leading-relaxed text-muted">{body}</p>
       </li>
     ))}

@@ -1,41 +1,21 @@
 @import "tailwindcss";
-@import "@fontsource-variable/geist";
-@import "@fontsource-variable/geist-mono";
-@import "@fontsource/instrument-serif";
-@import "@fontsource/instrument-serif/400-italic.css";
+@import "./papaya/tokens.css";
+@import "./papaya/tokens-light.css";
 
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
-:root {
-  --bg: #faf9f6;
-  --surface: #f2f0eb;
-  --fg: #1a1a18;
-  --muted: #5f5e58;
-  --line: #e2dfd7;
-  --accent: #1f5c4a;
-  color-scheme: light;
-}
-
-[data-theme="dark"] {
-  --bg: #121211;
-  --surface: #1b1b19;
-  --fg: #ededE8;
-  --muted: #a3a29b;
-  --line: #2b2b28;
-  --accent: #7fc4a8;
-  color-scheme: dark;
-}
-
+/* Tailwind utilities map onto Papaya tokens — never hardcode hex here. */
 @theme inline {
-  --color-bg: var(--bg);
-  --color-surface: var(--surface);
-  --color-fg: var(--fg);
-  --color-muted: var(--muted);
-  --color-line: var(--line);
-  --color-accent: var(--accent);
-  --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
-  --font-serif: "Instrument Serif", ui-serif, Georgia, serif;
-  --font-mono: "Geist Mono Variable", ui-monospace, monospace;
+  --color-bg: var(--bg-solid);
+  --color-fg: var(--label-1);
+  --color-muted: var(--text-muted);
+  --color-eyebrow: var(--text-eyebrow);
+  --color-line: var(--label-4);
+  --color-accent: var(--pp-link);
+  --color-on-accent: var(--on-accent);
+  --font-sans: var(--font-text);
+  --font-display: var(--font-display);
+  --font-logo: var(--font-logo);
 }
 
 @layer base {
@@ -44,38 +24,150 @@
     scroll-padding-top: 5rem;
   }
   body {
-    @apply bg-bg text-fg font-sans antialiased;
-    font-size: 17px;
-    line-height: 1.7;
-    transition: background-color 0.2s ease, color 0.2s ease;
+    min-height: 100vh;
+    background: var(--bg-app);
+    background-color: var(--bg-solid);
+    background-attachment: fixed;
+    color: var(--label-1);
+    font: var(--type-medium);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
   }
   ::selection {
-    background: var(--accent);
-    color: var(--bg);
+    background: var(--pp-purple);
+    color: var(--on-accent);
   }
   :focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 3px;
+    outline: 2px solid var(--pp-cyan);
+    outline-offset: 2px;
     border-radius: 4px;
   }
 }
 
 @layer components {
+  /* Type */
+  .pp-h1 { font: var(--type-h1); letter-spacing: -0.02em; }
+  .pp-h2 { font: var(--type-h2); letter-spacing: -0.01em; }
+  .pp-h3 { font: var(--type-h3); }
+  .pp-intro { font: var(--type-intro); }
+  .pp-card-title { font: var(--type-card-title); letter-spacing: -0.32px; }
+  .label, .pp-eyebrow {
+    font: var(--type-eyebrow);
+    letter-spacing: -0.08px;
+    text-transform: uppercase;
+    color: var(--text-eyebrow);
+  }
   .link {
-    @apply text-fg underline decoration-line underline-offset-4 transition-colors;
-    text-decoration-thickness: 1px;
+    color: var(--pp-link);
+    text-decoration: none;
+    transition: opacity .2s ease;
   }
-  .link:hover {
-    text-decoration-color: var(--accent);
-    color: var(--accent);
+  .link:hover { opacity: .8; text-decoration: underline; text-underline-offset: 4px; }
+
+  /* Accent gradient text (small highlights only) */
+  .pp-grad-text {
+    background: var(--grad-accent);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
   }
-  .label {
-    @apply font-mono text-xs uppercase tracking-[0.12em] text-muted;
+
+  /* Faded hairlines — never solid gray borders */
+  .pp-sep { display: block; height: 1px; border: 0; margin: 0; background: var(--grad-separator); opacity: .6; mix-blend-mode: var(--sep-blend); }
+  .hairline-t, .hairline-b { position: relative; }
+  .hairline-t::before, .hairline-b::after {
+    content: ""; position: absolute; left: 0; right: 0; height: 1px; pointer-events: none;
+    background: var(--grad-separator); opacity: .6; mix-blend-mode: var(--sep-blend);
+  }
+  .hairline-t::before { top: 0; }
+  .hairline-b::after { bottom: 0; }
+
+  /* Glass surface */
+  .pp-glass {
+    background: var(--bg-menu);
+    backdrop-filter: var(--blur-glass);
+    -webkit-backdrop-filter: var(--blur-glass);
+    border: var(--border-glass);
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow-menu);
+  }
+
+  /* Soft purple panel, used like the Figma card body */
+  .pp-panel {
+    background: var(--bg-card-body);
+    border-radius: var(--radius-md);
+    border: 1px solid transparent;
+    transition: background .25s ease-out, border-color .25s ease-out, box-shadow .25s ease-out;
+  }
+  .pp-panel.is-hoverable:hover {
+    background: var(--bg-card-hover);
+    border-color: var(--label-1);
+    box-shadow: var(--shadow-card);
+  }
+
+  /* Purple glow on the top edge of active rows/buttons */
+  .pp-glow { position: relative; isolation: isolate; }
+  .pp-glow::after {
+    content: ""; position: absolute; z-index: -1; pointer-events: none;
+    left: 18%; right: 18%; top: -9px; height: 26px;
+    border-radius: 50%; background: var(--glow-color); filter: blur(var(--glow-blur)); opacity: var(--glow-opacity);
+  }
+
+  /* Pill buttons */
+  .pp-pill {
+    position: relative; isolation: isolate;
+    display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2);
+    height: var(--pill-h); min-width: 72px; padding: 0 var(--space-5);
+    border: 0; border-radius: var(--radius-pill);
+    background: var(--pill-fill);
+    box-shadow: var(--pill-halo);
+    font: 600 15px/1 var(--font-text); color: var(--text-muted); cursor: pointer;
+    transition: background .2s ease, color .2s ease;
+    white-space: nowrap;
+  }
+  .pp-pill::before {
+    content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none;
+    background: linear-gradient(180deg, transparent 15%, var(--pill-stroke) 100%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor; mask-composite: exclude;
+  }
+  .pp-pill:hover { color: var(--label-1); }
+  .pp-pill.is-active, .pp-pill[aria-pressed="true"] {
+    background: var(--pill-fill-active); color: var(--on-accent); font-weight: 700;
+  }
+  .pp-pill.is-active::before, .pp-pill[aria-pressed="true"]::before {
+    background: linear-gradient(180deg, transparent 15%, var(--pill-stroke-active) 100%);
+  }
+  .pp-pill.sm { height: 32px; min-width: 0; padding: 0 var(--space-3); font-size: 13px; }
+
+  /* Gradient ring (around icons / avatars) */
+  .pp-ring { position: relative; }
+  .pp-ring::after {
+    content: ""; position: absolute; inset: 0; border-radius: 50%; padding: 1.5px; pointer-events: none;
+    background: var(--grad-accent);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor; mask-composite: exclude;
+  }
+
+  /* Avatar with gradient fallback */
+  .pp-avatar {
+    display: grid; place-items: center; flex: none; border-radius: 50%;
+    width: var(--avatar-sm); height: var(--avatar-sm);
+    background: var(--grad-accent); color: var(--on-accent);
+    font: 600 15px/1 var(--font-text);
+  }
+
+  /* Chip / tag */
+  .pp-chip {
+    display: inline-flex; align-items: center; height: 30px; padding: 0 var(--space-3);
+    border-radius: var(--radius-pill); background: var(--grad-pill);
+    border: var(--border-glass); color: var(--text-muted);
+    font: var(--type-caption);
   }
 }
 
 .reveal {
-  animation: reveal 0.6s ease both;
+  animation: reveal 0.6s ease-out both;
 }
 @keyframes reveal {
   from { opacity: 0; transform: translateY(8px); }

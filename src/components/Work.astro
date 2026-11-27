@@ -8,18 +8,19 @@ const t = getDict(lang).work;
 const h = t.headings;
 ---
 <Section id="work" index="02" label={t.label} title={t.title}>
-  <ol class="divide-y divide-line border-y border-line">
+  <ol class="space-y-6">
     {t.items.map((item, i) => (
-      <li class="py-10 first:pt-8">
+      <li class="pp-panel is-hoverable p-6 sm:p-8">
         <div class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
-          <h3 class="font-serif text-3xl tracking-tight">
-            <span class="mr-3 font-mono text-sm text-muted">{String(i + 1).padStart(2, '0')}</span>{item.name}
+          <h3 class="pp-card-title !text-[24px] !leading-tight">
+            <span class="pp-grad-text mr-3 text-[15px] font-semibold">{String(i + 1).padStart(2, '0')}</span>{item.name}
           </h3>
-          <p class="font-mono text-xs uppercase tracking-wider text-muted">{item.org}</p>
+          <p class="label !text-muted">{item.org}</p>
         </div>
         <p class="mt-1 text-[15px] text-muted">{item.kind}</p>
 
-        <dl class="mt-7 grid gap-x-8 gap-y-5 text-[16px] sm:grid-cols-[130px_1fr]">
+        <span class="pp-sep mt-6"></span>
+        <dl class="mt-6 grid gap-x-8 gap-y-5 text-[16px] sm:grid-cols-[130px_1fr]">
           <dt class="label pt-1">{h.context}</dt>
           <dd>{item.context}</dd>
           <dt class="label pt-1">{h.role}</dt>
@@ -33,10 +34,10 @@ const h = t.headings;
             </ul>
           </dd>
           <dt class="label pt-1">{h.outcome}</dt>
-          <dd class="font-medium text-accent">
+          <dd class="font-semibold text-accent">
             {item.outcome}
             {item.link && (
-              <a href={item.link} target="_blank" rel="noopener" class="link ml-2 text-sm font-normal whitespace-nowrap">{t.visit} ↗</a>
+              <a href={item.link} target="_blank" rel="noopener" class="pp-pill sm ml-2 align-middle">{t.visit} ↗</a>
             )}
           </dd>
         </dl>
